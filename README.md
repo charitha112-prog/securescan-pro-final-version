@@ -1,22 +1,5 @@
 ﻿# SecureScan Pro — local improved replica with email feedback
 
-This folder is an independent copy for local use. It does not connect to or change the original GitHub repository or deployed site.
-
-## Run locally
-
-1. Install Node.js 18 or newer.
-2. Open a terminal in `backend` and run `npm install`.
-3. In `backend/.env`, add your Resend API key and a sender address verified in Resend. The feedback recipient is already set to the address supplied for this version.
-4. Run `npm start` from `backend`.
-5. Open `http://localhost:3000` in a browser.
-
-Feedback is always saved to `backend/feedback.jsonl`. Once email settings are configured, each new submission is also sent to the configured recipient. If the email service is not configured or rejects a message, the form reports that distinction and the local copy is retained. The `.env` file is excluded by `.gitignore` and must not be committed or shared after adding the API key.
-
-## Email setup
-
-This version uses Resend's email API over HTTPS, so it works with Render's free web services, which block outbound SMTP traffic. Create a Resend account, create an API key, and verify a sender address/domain. Put the key in `RESEND_API_KEY` and the verified sender in `RESEND_FROM_EMAIL` in `backend/.env` for local use. Never paste the API key into the source code or send it in chat. Resend's API expects a sender and recipient on the email request; see the [Resend email API](https://resend.com/features/email-api).
-
-For Render, deploy this version as a separate service/source and add `FEEDBACK_TO_EMAIL`, `RESEND_API_KEY`, and `RESEND_FROM_EMAIL` under the service's Environment settings. Render does not automatically deploy this ZIP to the existing service or repository.
 
 ## What the scanner checks
 
@@ -35,3 +18,17 @@ The dark interface uses a soft sky-blue glow before scanning, then a subtle gree
 ## Scan history and reports
 
 Scan history stays in the browser's local storage. Completed scans can be downloaded as a PDF report with the URL, scan date, score, risks, recommendations, alternatives and scope note.
+
+## HOW TO Run locally
+
+1. Install Node.js 18 or newer.
+2. Open a terminal in `backend` and run `npm install`.
+3. In `backend/.env`, add your Resend API key and a sender address verified in Resend. The feedback recipient is already set to the address supplied for this version.
+4. Run `npm start` from `backend`.
+5. Open `http://localhost:3000` in a browser.
+
+Feedback is always saved to `backend/feedback.jsonl`. Once email settings are configured, each new submission is also sent to the configured recipient. If the email service is not configured or rejects a message, the form reports that distinction and the local copy is retained.
+
+## Email setup
+
+This version uses Resend's email API over HTTPS, so it works with Render's free web services, which block outbound SMTP traffic. Create a Resend account, create an API key, and verify a sender address/domain. Put the key  in `backend/.env` for local use. Resend's API expects a sender and recipient on the email request; see the [Resend email API](https://resend.com/features/email-api).
