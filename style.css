@@ -1,0 +1,601 @@
+
+:root{
+
+    --theme:#55b9e8;
+
+    --background:#0b1117;
+
+    --card:#18212a;
+
+    --text:#ffffff;
+
+    --secondary:#aebbc6;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+    background:var(--background);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    transition:0.6s;
+
+}
+
+.background-glow{
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    top:-250px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:
+    radial-gradient(
+        circle,
+        var(--theme),
+        transparent 70%
+    );
+
+    opacity:0.2;
+
+    z-index:-1;
+
+    transition:0.6s;
+
+}
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px 8%;
+
+}
+
+.logo{
+
+    font-size:1.7rem;
+
+    font-weight:700;
+
+    color:var(--theme);
+
+}
+
+.logo i{
+
+    margin-right:10px;
+
+}
+
+.nav-links{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:25px;
+
+}
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:white;
+
+    transition:0.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:var(--theme);
+
+}
+
+.hero{
+
+    text-align:center;
+
+    padding:90px 20px;
+
+}
+
+.hero h1{
+
+    font-size:3.4rem;
+
+    margin-bottom:15px;
+
+}
+
+.hero p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:var(--secondary);
+
+}
+
+.scan-box{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.scan-box input{
+
+    width:500px;
+
+    max-width:90%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#1c1c2b;
+
+    color:white;
+
+    outline:none;
+
+}
+
+.scan-box button{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:16px 35px;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-weight:600;
+
+    background:var(--theme);
+
+    transition:0.4s;
+
+}
+
+.scan-box button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.results-container{
+
+    width:90%;
+
+    max-width:1300px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:25px;
+
+}
+
+.score-card,
+.vulnerability-card,
+.recommendation-card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter:
+    blur(14px);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    padding:30px;
+
+}
+
+.score-card{
+
+    text-align:center;
+
+}
+
+.score-circle{
+
+    width:190px;
+
+    height:190px;
+
+    border-radius:50%;
+
+    margin:25px auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:2.8rem;
+
+    font-weight:bold;
+
+    color:white;
+
+    border:8px solid var(--theme);
+
+    box-shadow:
+    0 0 30px var(--theme);
+
+    transition:0.6s;
+
+}
+
+#riskLevel{
+
+    color:var(--theme);
+
+    transition:0.6s;
+
+}
+
+.vulnerability-card ul,
+.recommendation-card ul{
+
+    padding-left:20px;
+
+}
+
+.vulnerability-card li,
+.recommendation-card li{
+
+    margin-bottom:12px;
+
+}
+
+.alternative-section{
+
+    width:90%;
+
+    max-width:1300px;
+
+    margin:70px auto;
+
+}
+
+.alternative-section h2{
+
+    margin-bottom:20px;
+
+}
+
+.alternative-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+.alt-card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter:
+    blur(14px);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:20px;
+
+    padding:20px;
+
+}
+
+.footer{
+
+    margin-top:80px;
+
+    background:#10101a;
+
+    border-top:
+    1px solid rgba(255,255,255,0.08);
+
+    padding:60px 10%;
+
+}
+
+.footer-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:40px;
+
+}
+
+.footer h2,
+.footer h3{
+
+    color:var(--theme);
+
+    margin-bottom:15px;
+
+}
+
+.footer a{
+
+    color:#60a5fa !important;
+
+    text-decoration:underline;
+
+    cursor:pointer;
+
+    font-weight:500;
+
+    transition:0.3s;
+
+}
+
+.footer a:hover{
+
+    color:#93c5fd !important;
+
+    text-decoration:underline;
+
+}
+
+.footer li{
+
+    cursor:pointer;
+
+}
+
+.footer li:hover{
+
+    color:#60a5fa;
+
+}
+
+.footer li[onclick]{
+
+    color:#60a5fa;
+
+    text-decoration:underline;
+
+    cursor:pointer;
+
+}
+
+.footer li[onclick]:hover{
+
+    color:#93c5fd;
+
+}
+/* ========================= */
+/* CYBERSECURITY AWARENESS   */
+/* ========================= */
+
+.alternative-section a{
+
+
+color:#60a5fa;
+
+text-decoration:underline;
+
+font-weight:500;
+
+transition:0.3s;
+
+
+}
+
+.alternative-section a:hover{
+
+
+color:#93c5fd;
+
+
+}
+
+/* ========================= */
+/* FEEDBACK FORM             */
+/* ========================= */
+
+#feedbackName,
+#feedbackText{
+
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+border-radius:12px;
+
+background:#1c1c2b;
+
+color:white;
+
+outline:none;
+
+
+}
+
+#feedbackText{
+
+
+resize:vertical;
+
+
+}
+
+.alt-card button{
+
+
+border:none;
+
+cursor:pointer;
+
+padding:12px 24px;
+
+border-radius:12px;
+
+background:var(--theme);
+
+color:white;
+
+font-weight:600;
+
+transition:0.3s;
+
+
+}
+
+.alt-card button:hover{
+
+
+transform:translateY(-2px);
+
+
+}
+
+/* ========================= */
+/* SCAN HISTORY              */
+/* ========================= */
+
+#historyBox{
+
+
+min-height:80px;
+
+line-height:2;
+
+
+}
+
+/* ========================= */
+/* FOOTER LINKS              */
+/* ========================= */
+
+.footer a{
+
+
+color:#60a5fa !important;
+
+text-decoration:underline;
+
+cursor:pointer;
+
+font-weight:500;
+
+
+}
+
+.footer a:hover{
+
+
+color:#93c5fd !important;
+
+
+}
+
+.footer li[onclick]{
+
+
+color:#60a5fa;
+
+text-decoration:underline;
+
+cursor:pointer;
+
+
+}
+
+.footer li[onclick]:hover{
+
+
+color:#93c5fd;
+
+
+}
+
+/* Dark slate interface with a restrained sky-blue default glow. */
+:root { --theme: #55b9e8; --background: #0b1117; --card: #18212a; --text: #e7ebef; --secondary: #aebbc6; }
+body { background: #0b1117; color: #e7ebef; }
+.background-glow { background: radial-gradient(circle, var(--theme), transparent 70%); opacity: .22; width: 760px; height: 760px; }
+.logo, .footer h2, .footer h3 { color: #9cb4c8; }
+.nav-links a:hover { color: #b6c8d7; }
+.scan-box input, #feedbackName, #feedbackText { background: #20272e; border: 1px solid #39434c; }
+.scan-box button, .alt-card button { background: #405d73; }
+.scan-box button:hover, .alt-card button:hover { background: #52738c; }
+.score-circle { border-color: var(--theme); box-shadow: 0 0 25px color-mix(in srgb, var(--theme), transparent 60%); }
+#riskLevel { color: var(--theme); }
+.scan-note { grid-column: 1 / -1; color: var(--secondary); padding: 0 4px; line-height: 1.6; }
+.score-card, .vulnerability-card, .recommendation-card, .alt-card { background: #191f25; border-color: #303941; backdrop-filter: none; }
+a { color: #a9c6dd; }
+@media (max-width: 640px) { .navbar { padding: 18px 5%; } .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; } .hero h1 { font-size: 2.4rem; } }
+
+.report-download { width: 90%; max-width: 1300px; margin: 18px auto 0; display: flex; justify-content: flex-end; }
+.report-download button { border: 0; border-radius: 10px; padding: 12px 20px; background: #405d73; color: #fff; font-weight: 600; cursor: pointer; }
+.report-download button:hover:not(:disabled) { background: #52738c; }
+.report-download button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Let the scan status tint the brand and primary actions as well as the glow. */
+.logo { color: var(--theme); transition: color .5s ease; }
+.scan-box button, .alt-card button, .report-download button { background: var(--theme); color: #0d1419; transition: background .5s ease, color .5s ease, box-shadow .5s ease; }
+.scan-box button:hover, .alt-card button:hover, .report-download button:hover:not(:disabled) { background: var(--theme); color: #0d1419; box-shadow: 0 0 20px color-mix(in srgb, var(--theme), transparent 55%); }
